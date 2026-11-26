@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Service — Каталог товаров</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="container nav-content">
+        <div class="logo">MarketService</div>
+        <nav class="nav-links">
+            <button class="nav-btn active" data-section="catalog">Каталог</button>
+            <button class="nav-btn" data-section="manage">Управление (CRUD)</button>
+            <button class="nav-btn" data-section="auth" id="authNavBtn">Вход / Регистрация</button>
+        </nav>
+        <div class="user-panel" id="userPanel">
+            <span id="userStatus">Гость</span>
+            <button id="logoutBtn" class="btn btn-outline hidden">Выйти</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Блок уведомлений и ошибок -->
+    <div id="alertBox" class="alert hidden"></div>
+
+    <!-- Секция 1: Каталог (Read + Поиск + Фильтр + Delete + Переход в Edit) -->
+    <section id="section-catalog" class="section active">
+        <div class="section-header">
+            <h1>Каталог товаров</h1>
+            <button class="btn btn-primary" id="goToCreateBtn">+ Добавить товар</button>
+        </div>
+
+        <form id="filterForm" class="filter-bar">
+            <input type="text" id="searchQuery" placeholder="Поиск по названию...">
+            <input type="number" id="minPrice" placeholder="Цена от" step="0.01" min="0">
+            <input type="number" id="maxPrice" placeholder="Цена до" step="0.01" min="0">
+            <select id="sortSelect">
+                <option value="id,asc">Сначала старые</option>
+                <option value="id,desc">Сначала новые</option>
+                <option value="price,asc">Дешевле</option>
+                <option value="price,desc">Дороже</option>
+                <option value="title,asc">По названию (А-Я)</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Найти</button>
+            <button type="button" id="resetFilterBtn" class="btn btn-outline">Сбросить</button>
+        </form>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Цена</th>
+                    <th>На складе</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                <tr><td colspan="5" class="center">Загрузка...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button id="prevPageBtn" class="btn btn-outline" disabled>← Назад</button>
+            <span id="pageInfo">Страница 1 из 1</span>
+            <button id="nextPageBtn" class="btn btn-outline" disabled>Вперед →</button>
+        </div>
+    </section>
+
+    <!-- Секция 2: Создание и редактирование товара (Create / Update + Validation) -->
+    <section id="section-manage" class="section">
+        <div class="card form-card">
+            <h2 id="formTitle">Добавить новый товар</h2>
+            <p class="hint">Для создания, редактирования и удаления требуется авторизация с ролью <strong>ADMIN</strong>.</p>
+
+            <form id="productForm" novalidate>
+                <input type="hidden" id="productId">
+
+                <div class="form-group">
+                    <label for="title">Название товара *</label>
+                    <input type="text" id="title" required placeholder="Например: Игровая клавиатура">
+                    <small class="field-error" id="titleError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Цена *</label>
+                    <input type="number" id="price" step="0.01" min="0.01" required placeholder="Например: 149.99">
+                    <small class="field-error" id="priceError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="stockQuantity">Количество на складе *</label>
+                    <input type="number" id="stockQuantity" min="0" step="1" required placeholder="Например: 25">
+                    <small class="field-error" id="stockError"></small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="saveProductBtn">Сохранить</button>
+                    <button type="button" class="btn btn-outline" id="cancelEditBtn">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Секция 3: Вход и регистрация -->
+    <section id="section-auth" class="section">
+        <div class="card form-card">
+            <div class="tabs">
+                <button class="tab-btn active" data-auth-mode="login">Вход</button>
+                <button class="tab-btn" data-auth-mode="register">Регистрация</button>
+            </div>
+
+            <form id="authForm" novalidate>
+                <div class="form-group">
+                    <label for="authEmail">Email *</label>
+                    <input type="email" id="authEmail" required placeholder="admin@example.com">
+                    <small class="field-error" id="emailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword">Пароль *</label>
+                    <input type="password" id="authPassword" required placeholder="Введите пароль">
+                    <small class="field-error" id="passwordError"></small>
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width" id="authSubmitBtn">Войти</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
