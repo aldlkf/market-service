@@ -6,7 +6,7 @@ RESTful backend-сервис для платформы электронной к
 
 ## 🛠 Технологический стек
 
-* **Язык & Фреймворк:** Java 21, Spring Boot 3
+* **Язык & Фреймворк:** Java 21, Spring Boot 3, HTML, CSS, JS
 * **База данных & ORM:** PostgreSQL, Spring Data JPA, Hibernate 6
 * **Миграции БД:** Flyway (V1–V4)
 * **Безопасность:** Spring Security, Stateless JWT Authentication, BCrypt
