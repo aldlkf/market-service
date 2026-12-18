@@ -4,6 +4,8 @@ RESTful backend-service for платформы электронной комме
 
 ---
 
+## Gotta translate it to English
+
 ## 🛠 Технологический стек
 
 * **Язык & Фреймворк:** Java 21, Spring Boot 3, HTML, CSS, JS
